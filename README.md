@@ -1,4 +1,6 @@
-# TOPA - UAV Positioning and Optimization Framework with Obstacle-Aware Modeling Ussing GEKKO
+# TOPA - UAV Positioning and Optimization Framework with Obstacle-Aware Modeling Using GEKKO
+
+Code for the paper K. Shafafi, A. Coelho, R. Campos, and M. Ricardo, "Joint Traffic and Obstacle-Aware UAV Positioning Algorithm for Aerial Networks," *IEEE WF-IoT 2023*, doi: [10.1109/WF-IoT58464.2023.10539557](https://doi.org/10.1109/WF-IoT58464.2023.10539557). It is also Chapter 2 of the Ph.D. thesis of K. Shafafi (University of Porto). Release `v1.0` is the version cited in the thesis.
 
 ## Overview
 
