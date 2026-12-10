@@ -1,24 +1,24 @@
-# TOPA — placement as a constrained optimisation problem
+# TOPA — placement as a constrained optimization problem
 
 Finds where to put an aerial asset, and at what transmit power, so that every user gets the service
-they need despite a physical obstacle between them. Solved as a constrained optimisation rather than
+they need despite a physical obstacle between them. Solved as a constrained optimization rather than
 searched, and then evaluated at packet level to check the solution survives a real protocol stack.
 
 ## The problem
 
 Place an asset to serve several users with different demands, with a building in the way. Line of
-sight to some users is blocked, so the propagation behaviour differs per user and changes as the
-asset moves. Minimising power while meeting every user's requirement is a continuous problem with
+sight to some users is blocked, so the propagation behavior differs per user and changes as the
+asset moves. Minimizing power while meeting every user's requirement is a continuous problem with
 discontinuous geometry inside it — which is what makes it hard to solve by searching.
 
 ## Approach
 
-The obstacle is modelled geometrically, so for any candidate position the solver knows which users
+The obstacle is modeled geometrically, so for any candidate position the solver knows which users
 have line of sight and which do not, and applies the corresponding propagation model
 (ITU-R 1411 for both line-of-sight and non-line-of-sight conditions).
 
 The placement and the required transmit power are then solved together in GEKKO as a single
-constrained optimisation: minimise power subject to each user meeting its own requirement, in full
+constrained optimization: minimize power subject to each user meeting its own requirement, in full
 3D coordinates.
 
 The result is handed to ns-3 and run as an actual network — real protocol stack, real contention,
@@ -41,7 +41,7 @@ a repeated decision under a deadline.
 
 | Folder / file | What it is |
 |---|---|
-| `Optimization/app.py` | Optimisation engine — GEKKO model, constraints, solution |
+| `Optimization/app.py` | Optimization engine — GEKKO model, constraints, solution |
 | `Optimization/obstacle.py` | Obstacle geometry and line-of-sight determination |
 | `Optimization/` data files | User positions, demands and obstacle definitions |
 | `ns-3 evaluation/PositioningV13.cc` | Network simulation and throughput measurement |
@@ -51,7 +51,7 @@ a repeated decision under a deadline.
 
 ## Running it
 
-The optimisation side needs Python 3.7+ with NumPy, Shapely and GEKKO. The evaluation side needs
+The optimization side needs Python 3.7+ with NumPy, Shapely and GEKKO. The evaluation side needs
 ns-3.38 or later and a C++11 compiler.
 
 ```bash
@@ -62,7 +62,7 @@ python app.py
 ```
 
 For the network evaluation, copy `ns-3 evaluation/` into the ns-3 scratch directory, build, and run
-with the positions produced by the optimiser.
+with the positions produced by the optimizer.
 
 ## Stack
 
